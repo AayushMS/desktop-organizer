@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta:__legacy__"
+
+[project]
+name = "desktop-organizer"
+version = "0.1.0"
+description = "Agentic Windows 11 window management from WSL2"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.0",
+    "rapidfuzz>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+desktop-organizer = "desktop_organizer.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
