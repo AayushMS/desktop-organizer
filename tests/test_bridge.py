@@ -9,8 +9,8 @@ class TestBridge:
         bridge = Bridge()
         mock_result = MagicMock()
         mock_result.returncode = 0
-        mock_result.stdout = '[{"processName": "chrome", "title": "Test"}]'
-        mock_result.stderr = ""
+        mock_result.stdout = b'[{"processName": "chrome", "title": "Test"}]'
+        mock_result.stderr = b""
 
         with patch("subprocess.run", return_value=mock_result) as mock_run:
             result = bridge.run("list-windows")
@@ -25,8 +25,8 @@ class TestBridge:
         bridge = Bridge()
         mock_result = MagicMock()
         mock_result.returncode = 0
-        mock_result.stdout = '{"success": true}'
-        mock_result.stderr = ""
+        mock_result.stdout = b'{"success": true}'
+        mock_result.stderr = b""
 
         with patch("subprocess.run", return_value=mock_result) as mock_run:
             result = bridge.run("move-window", Handle=12345, X=0, Y=0, Width=768, Height=960)
@@ -39,8 +39,8 @@ class TestBridge:
         bridge = Bridge()
         mock_result = MagicMock()
         mock_result.returncode = 1
-        mock_result.stdout = '{"error": "Handle is required"}'
-        mock_result.stderr = ""
+        mock_result.stdout = b'{"error": "Handle is required"}'
+        mock_result.stderr = b""
 
         with patch("subprocess.run", return_value=mock_result):
             with pytest.raises(BridgeError, match="Handle is required"):
@@ -50,8 +50,8 @@ class TestBridge:
         bridge = Bridge()
         mock_result = MagicMock()
         mock_result.returncode = 1
-        mock_result.stdout = ""
-        mock_result.stderr = "Some PowerShell error"
+        mock_result.stdout = b""
+        mock_result.stderr = b"Some PowerShell error"
 
         with patch("subprocess.run", return_value=mock_result):
             with pytest.raises(BridgeError, match="Some PowerShell error"):

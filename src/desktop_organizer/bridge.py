@@ -37,14 +37,14 @@ class Bridge:
             result = subprocess.run(
                 cmd,
                 capture_output=True,
-                text=True,
+                text=False,
                 timeout=30,
             )
         except subprocess.TimeoutExpired:
             raise BridgeError(f"Bridge call '{action}' timed out after 30 seconds")
 
-        stdout = result.stdout.strip()
-        stderr = result.stderr.strip()
+        stdout = result.stdout.decode("utf-8", errors="replace").strip()
+        stderr = result.stderr.decode("utf-8", errors="replace").strip()
 
         if result.returncode != 0:
             if stdout:
