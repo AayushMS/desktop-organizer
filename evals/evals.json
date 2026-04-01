@@ -1,0 +1,23 @@
+{
+  "skill_name": "windows-manager",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "put chrome on the left and vs code on the right side of my screen",
+      "expected_output": "Runs desktop-organizer snap chrome left && desktop-organizer snap code right",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "what chrome tabs do I have open about jira or project management?",
+      "expected_output": "Runs desktop-organizer tabs find with relevant query, shows matching tabs",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "save my current window arrangement as 'deep-work' so I can restore it later",
+      "expected_output": "Runs desktop-organizer profile save deep-work, confirms save with window/desktop count",
+      "files": []
+    }
+  ]
+}
