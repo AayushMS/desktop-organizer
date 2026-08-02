@@ -133,10 +133,23 @@ Profiles are saved to `~/.config/desktop-organizer/profiles/`.
 
 ## Development
 
+Requires Python 3.12+ (per `pyproject.toml`) to install and run.
+
 ```bash
 # Run tests
 python -m pytest tests/ -v
+```
 
+**Known issue:** `tests/test_desktops.py::test_move_creates_desktop_if_needed`
+hangs indefinitely. The mock's `list-desktops` response never grows even
+though `DesktopManager.move_window` keeps creating desktops and re-checking
+the list length, so the `while target_index >= len(desktops)` loop in
+`desktops.py` never terminates against that fixture. Run other files
+individually (e.g. `pytest tests/test_windows.py -v`) or exclude it with
+`pytest tests/ -v --deselect tests/test_desktops.py::TestDesktopManager::test_move_creates_desktop_if_needed`
+until it's fixed.
+
+```bash
 # Project structure
 src/desktop_organizer/
   cli.py        # Click CLI entry point
